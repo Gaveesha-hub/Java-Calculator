@@ -10,6 +10,11 @@ public class Calculator {
     int boardWidth = 360;
     int boardHeight = 540;
 
+    Color customLightGray = new Color(212, 212, 210);
+    Color customDarkGray = new Color(212, 212, 210);
+    Color customBlack = new Color(212, 212, 210);
+    Color customOrange = new Color(212, 212, 210);
+
     JFrame frame = new JFrame("Calculator");
 
     Calculator() {
