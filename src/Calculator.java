@@ -15,14 +15,14 @@ public class Calculator {
     Color customOrange = new Color(255, 149, 0);
 
     String[] buttonValues = {
-            "AC", "+/-", "%", "/",
-            "7", "8", "9", "*",
+            "AC", "+/-", "%", "÷",
+            "7", "8", "9", "×",
             "4", "5", "6", "-",
             "1", "2", "3", "+",
-            "0", ".", "^", "="
+            "0", ".", "√", "="
     };
 
-    String[] rightSymbols = { "/", "*", "-", "+", "=" };
+    String[] rightSymbols = { "÷", "×", "-", "+", "=" };
     String[] topSymbols = { "AC", "+/-", "%" };
 
     JFrame frame = new JFrame("Calculator");
@@ -31,8 +31,6 @@ public class Calculator {
     JPanel buttonsPanel = new JPanel();
 
     Calculator() {
-
-        frame.setVisible(true);
         frame.setSize(boardWidth, boardHeight);
         frame.setLocationRelativeTo(null);
         frame.setResizable(false);
@@ -40,7 +38,7 @@ public class Calculator {
         frame.setLayout(new BorderLayout());
 
         displayLabel.setBackground(customBlack);
-        displayLabel.setForeground(customLightGray);
+        displayLabel.setForeground(Color.white);
         displayLabel.setFont(new Font("Arial", Font.PLAIN, 80));
         displayLabel.setHorizontalAlignment(SwingConstants.RIGHT);
         displayLabel.setText("0");
@@ -59,11 +57,25 @@ public class Calculator {
             String buttonValue = buttonValues[i];
             button.setFont(new Font("Arial", Font.PLAIN, 30));
             button.setText(buttonValue);
-            button.setFocusable(true);
+            button.setFocusable(false);
+            button.setBorder(new LineBorder(customBlack));
+
+            if (Arrays.asList(topSymbols).contains(buttonValue)) {
+                button.setBackground(customLightGray);
+                button.setForeground(customBlack);
+            } else if (Arrays.asList(rightSymbols).contains(buttonValue)) {
+                button.setBackground(customOrange);
+                button.setForeground(Color.white);
+            } else {
+                button.setBackground(customDarkGray);
+                button.setForeground(Color.white);
+            }
+
             buttonsPanel.add(button);
 
         }
 
+        frame.setVisible(true);
     }
 
 }
