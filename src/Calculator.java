@@ -4,7 +4,6 @@ import java.util.Arrays;
 import javax.swing.*;
 import javax.swing.border.LineBorder;
 
-
 public class Calculator {
 
     int boardWidth = 360;
@@ -15,7 +14,6 @@ public class Calculator {
     Color customBlack = new Color(28, 28, 28);
     Color customOrange = new Color(255, 149, 0);
 
-
     String[] buttonValues = {
             "AC", "+/-", "%", "/",
             "7", "8", "9", "*",
@@ -24,11 +22,8 @@ public class Calculator {
             "0", ".", "^", "="
     };
 
-    String[] rightSymbols = {"/", "*", "-", "+", "="};
-    String[] topSymbols  = {"AC", "+/-", "%"};
-
-
-
+    String[] rightSymbols = { "/", "*", "-", "+", "=" };
+    String[] topSymbols = { "AC", "+/-", "%" };
 
     JFrame frame = new JFrame("Calculator");
     JLabel displayLabel = new JLabel();
@@ -36,6 +31,8 @@ public class Calculator {
     JPanel buttonsPanel = new JPanel();
 
     Calculator() {
+
+        frame.setVisible(true);
         frame.setSize(boardWidth, boardHeight);
         frame.setLocationRelativeTo(null);
         frame.setResizable(false);
@@ -49,7 +46,6 @@ public class Calculator {
         displayLabel.setText("0");
         displayLabel.setOpaque(true);
 
-
         displayPanel.setLayout(new BorderLayout());
         displayPanel.add(displayLabel);
         frame.add(displayPanel, BorderLayout.NORTH);
@@ -58,7 +54,13 @@ public class Calculator {
         buttonsPanel.setBackground(customBlack);
         frame.add(buttonsPanel);
 
-        frame.setVisible(true);
+        for (int i = 0; i < buttonValues.length; i++) {
+            JButton button = new JButton();
+            String buttonValue = buttonValues[i];
+            button.setFont(new Font("Arial", Font.PLAIN, 30));
+
+        }
+
     }
 
 }
